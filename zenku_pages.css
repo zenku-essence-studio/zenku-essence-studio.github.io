@@ -592,6 +592,9 @@ details p {
   .nav-links {
     position: absolute;
     top: 62px;
+    max-height: calc(100vh - 62px);
+    max-height: calc(100dvh - 62px);
+    overflow-y: auto;
     left: 0;
     right: 0;
     display: none;

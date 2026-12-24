@@ -20,7 +20,7 @@
   <meta property="og:image:height" content="960">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="zenku-night-text.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="zenku_night.css">
+  <link rel="stylesheet" href="zenku_night.css?v=2">
 </head>
 <body>
   <svg class="symbols" width="0" height="0" aria-hidden="true">
@@ -30,18 +30,30 @@
     </symbol>
   </svg>
   <header>
-    <div class="header-inner">
+    <nav class="header-inner" aria-label="主導覽">
       <a class="brand" href="./" aria-label="澤奎本質療癒所首頁">
         <img src="zenku-logo.png" width="39" height="39" alt="">
         <span>澤奎本質療癒所<span class="brand-en" lang="en">Zenku Essence Studio</span></span>
       </a>
-      <nav aria-label="夜禪導覽">
-        <a href="#top" class="night-nav" aria-current="location">夜．禪</a>
-        <a href="#about" class="about-nav">關於夜禪</a>
-        <a href="#hours">時段</a>
-        <a class="home" href="./">回到首頁</a>
-      </nav>
-    </div>
+      <input class="menu-toggle" type="checkbox" id="menu-toggle" aria-label="主導覽選單">
+      <label class="menu-button" for="menu-toggle" aria-label="開啟選單"><span></span></label>
+      <div class="nav-links">
+        <a href="zenku_about.html">關於</a>
+        <a href="zenku_reiki.html">靈氣</a>
+        <a href="zenku_naming.html">姓名</a>
+        <a href="zenku_divination.html">卜卦</a>
+        <a href="zenku_calm.html">收驚</a>
+        <a href="zenku_booking.html">預約</a>
+        <a href="zenku_faq.html">常見問題</a>
+        <a href="zenku_notes.html">療癒隨筆</a>
+        <a class="active" aria-current="page" href="zenku_night.html">夜．禪</a>
+      </div>
+    </nav>
+    <nav class="local-links" aria-label="夜禪導覽">
+      <a href="#about">關於夜禪</a>
+      <a href="#hours">時段</a>
+      <a class="home" href="./">回到首頁</a>
+    </nav>
   </header>
   <main>
     <section class="hero" id="top" aria-labelledby="night-title">
@@ -169,7 +181,15 @@
     </a>
   </footer>
   <script>
-    const links = document.querySelectorAll('nav a[href^="#"]');
+    const links = document.querySelectorAll('.local-links a[href^="#"]');
+    const menu = document.getElementById('menu-toggle');
+    document.querySelector('.nav-links').addEventListener('click', () => { menu.checked = false; });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && menu.checked) {
+        menu.checked = false;
+        menu.focus();
+      }
+    });
     const about = document.getElementById('about');
     const hours = document.getElementById('hours');
     let current = '';

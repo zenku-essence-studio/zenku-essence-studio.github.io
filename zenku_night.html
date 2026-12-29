@@ -20,7 +20,7 @@
   <meta property="og:image:height" content="960">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="zenku-night-text.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="zenku_night.css?v=4">
+  <link rel="stylesheet" href="zenku_night.css?v=5">
 </head>
 <body>
   <svg class="symbols" width="0" height="0" aria-hidden="true">
@@ -49,11 +49,6 @@
         <a class="active" aria-current="page" href="zenku_night.html">夜．禪</a>
       </div>
     </nav>
-    <nav class="local-links" aria-label="夜禪導覽">
-      <a href="#about">關於夜禪</a>
-      <a href="#hours">時段</a>
-      <a class="home" href="./">回到首頁</a>
-    </nav>
   </header>
   <main>
     <section class="hero" id="top" aria-labelledby="night-title">
@@ -69,6 +64,7 @@
       </div>
       <a class="down" href="#about" aria-label="繼續往下閱讀"></a>
     </section>
+    <div class="night-story">
     <section class="essay" id="about" aria-labelledby="essay-heading">
       <svg class="mountains" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true">
         <defs>
@@ -162,7 +158,27 @@
       </div>
     </section>
     <section class="hours" id="hours" aria-labelledby="hours-title">
-      <img class="room" src="zenku-night-table.png" width="1536" height="1024" alt="原木長桌上，一前一後放著兩只盛著琥珀色威士忌與冰塊的玻璃杯。" loading="lazy" decoding="async">
+      <div class="room-scene">
+        <div class="room-print">
+          <svg class="brickwork" viewBox="0 0 1536 3200" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="seam" x2="0" y2="1">
+                <stop stop-color="white" stop-opacity="0"/>
+                <stop offset="1" stop-color="white"/>
+              </linearGradient>
+              <mask id="lap" maskUnits="userSpaceOnUse" x="0" y="0" width="1536" height="80">
+                <rect width="1536" height="80" fill="url(#seam)"/>
+              </mask>
+              <pattern id="courses" width="1536" height="80" patternUnits="userSpaceOnUse" viewBox="0 0 1536 80" overflow="hidden">
+                <image href="zenku-night-table.png" y="-80" width="1536" height="1024"/>
+                <image href="zenku-night-table.png" width="1536" height="1024" mask="url(#lap)"/>
+              </pattern>
+            </defs>
+            <rect width="1536" height="3200" fill="url(#courses)"/>
+          </svg>
+          <img class="room" src="zenku-night-table.png" width="1536" height="1024" alt="原木長桌上，一前一後放著兩只盛著琥珀色威士忌與冰塊的玻璃杯。" loading="lazy" decoding="async">
+        </div>
+      </div>
       <div class="hours-inner">
         <div class="hours-copy">
           <div class="ornament" aria-hidden="true"><svg class="moon"><use href="#moon"/></svg><i></i></div>
@@ -172,6 +188,7 @@
         </div>
       </div>
     </section>
+    </div>
   </main>
   <footer>
     <p class="safety">未滿十八歲禁止飲酒<i aria-hidden="true"></i>酒後不開車</p>
@@ -180,7 +197,6 @@
     </a>
   </footer>
   <script>
-    const links = document.querySelectorAll('.local-links a[href^="#"]');
     const menu = document.getElementById('menu-toggle');
     document.querySelector('.nav-links').addEventListener('click', () => { menu.checked = false; });
     document.addEventListener('keydown', event => {
@@ -189,23 +205,6 @@
         menu.focus();
       }
     });
-    const about = document.getElementById('about');
-    const hours = document.getElementById('hours');
-    let current = '';
-    function markSection() {
-      const atBottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
-      const next = atBottom || hours.getBoundingClientRect().top < innerHeight * .5
-        ? '#hours' : about.getBoundingClientRect().top < innerHeight * .42 ? '#about' : '#top';
-      if (next === current) return;
-      current = next;
-      links.forEach(link => {
-        if (link.hash === next) link.setAttribute('aria-current', 'location');
-        else link.removeAttribute('aria-current');
-      });
-    }
-    window.addEventListener('scroll', markSection, { passive: true });
-    window.addEventListener('resize', markSection);
-    markSection();
   </script>
 </body>
 </html>
